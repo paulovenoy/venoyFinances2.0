@@ -1,0 +1,182 @@
+import type { Category, PaymentMethod, Transaction, CategoryBudget, FinancialGoal, AppSettings } from '../types/finance';
+
+export const INITIAL_CATEGORIES: Category[] = [
+  {
+    id: 'cat-alimentacao',
+    name: 'Alimentação',
+    icon: 'Utensils',
+    color: '#10B981',
+    type: 'expense',
+    subcategories: ['Restaurante', 'Lanches', 'Cafés', 'Delivery', 'Padaria'],
+  },
+  {
+    id: 'cat-mercado',
+    name: 'Mercado',
+    icon: 'ShoppingCart',
+    color: '#06B6D4',
+    type: 'expense',
+    subcategories: ['Supermercado', 'Hortifruti', 'Feira', 'Atacado'],
+  },
+  {
+    id: 'cat-transporte',
+    name: 'Transporte',
+    icon: 'Car',
+    color: '#3B82F6',
+    type: 'expense',
+    subcategories: ['Gasolina', 'Uber / 99', 'Estacionamento', 'Pedágio', 'Manutenção'],
+  },
+  {
+    id: 'cat-moradia',
+    name: 'Moradia',
+    icon: 'Home',
+    color: '#8B5CF6',
+    type: 'expense',
+    subcategories: ['Aluguel', 'Condomínio', 'IPTU', 'Manutenção Residencial'],
+  },
+  {
+    id: 'cat-contas',
+    name: 'Contas',
+    icon: 'FileText',
+    color: '#F59E0B',
+    type: 'expense',
+    subcategories: ['Luz', 'Água', 'Gás', 'Internet', 'Celular'],
+  },
+  {
+    id: 'cat-saude',
+    name: 'Saúde',
+    icon: 'HeartPulse',
+    color: '#EC4899',
+    type: 'expense',
+    subcategories: ['Farmácia', 'Plano de Saúde', 'Consultas', 'Exames', 'Academia'],
+  },
+  {
+    id: 'cat-educacao',
+    name: 'Educação',
+    icon: 'GraduationCap',
+    color: '#6366F1',
+    type: 'expense',
+    subcategories: ['Cursos', 'Livros', 'Faculdade', 'Idiomas'],
+  },
+  {
+    id: 'cat-lazer',
+    name: 'Lazer',
+    icon: 'Film',
+    color: '#F43F5E',
+    type: 'expense',
+    subcategories: ['Cinema', 'Shows', 'Eventos', 'Bares', 'Jogos'],
+  },
+  {
+    id: 'cat-compras',
+    name: 'Compras',
+    icon: 'ShoppingBag',
+    color: '#A855F7',
+    type: 'expense',
+    subcategories: ['Roupas', 'Eletrônicos', 'Calçados', 'Presentes', 'Casa'],
+  },
+  {
+    id: 'cat-assinaturas',
+    name: 'Assinaturas',
+    icon: 'Tv',
+    color: '#14B8A6',
+    type: 'expense',
+    subcategories: ['Streaming', 'Software', 'iCloud', 'Spotify'],
+  },
+  {
+    id: 'cat-trabalho',
+    name: 'Trabalho',
+    icon: 'Briefcase',
+    color: '#64748B',
+    type: 'both',
+    subcategories: ['Ferramentas', 'Transporte a Trabalho', 'Almoço de Negócios'],
+  },
+  {
+    id: 'cat-viagem',
+    name: 'Viagem',
+    icon: 'Plane',
+    color: '#0EA5E9',
+    type: 'expense',
+    subcategories: ['Passagens', 'Hospedagem', 'Passeios', 'Alimentação em Viagem'],
+  },
+  {
+    id: 'cat-receitas',
+    name: 'Receitas',
+    icon: 'TrendingUp',
+    color: '#22C55E',
+    type: 'income',
+    subcategories: ['Salário', 'Pagamento Recebido', 'Vendas', 'Renda Extra', 'Reembolso'],
+  },
+  {
+    id: 'cat-outros',
+    name: 'Outros',
+    icon: 'Package',
+    color: '#71717A',
+    type: 'both',
+    subcategories: ['Diversos', 'Doações', 'Imprevistos'],
+  },
+];
+
+export const INITIAL_PAYMENT_METHODS: PaymentMethod[] = [
+  {
+    id: 'pm-pix',
+    name: 'Pix',
+    type: 'pix',
+    icon: 'Zap',
+    color: '#32BCAD',
+    isArchived: false,
+    order: 1,
+  },
+  {
+    id: 'pm-cash',
+    name: 'Dinheiro',
+    type: 'cash',
+    icon: 'Banknote',
+    color: '#10B981',
+    isArchived: false,
+    order: 2,
+    accountBalance: 0.00,
+  },
+  {
+    id: 'pm-bank-acc',
+    name: 'Conta Bancária Principal',
+    type: 'bank_account',
+    icon: 'Landmark',
+    color: '#3B82F6',
+    isArchived: false,
+    order: 3,
+    accountBalance: 0.00,
+  },
+  {
+    id: 'pm-credit-card',
+    name: 'Meu Cartão de Crédito',
+    type: 'credit',
+    icon: 'CreditCard',
+    color: '#820AD1',
+    isArchived: false,
+    order: 4,
+    creditCard: {
+      bankName: 'Meu Banco',
+      flag: 'mastercard',
+      lastFourDigits: '0000',
+      color: '#820AD1',
+      totalLimit: 5000.00,
+      closingDay: 10,
+      dueDay: 17,
+      cardType: 'credit',
+    },
+  },
+];
+
+export const INITIAL_BUDGETS: CategoryBudget[] = [];
+
+export const INITIAL_GOALS: FinancialGoal[] = [];
+
+export const INITIAL_SETTINGS: AppSettings = {
+  theme: 'dark',
+  isPasscodeProtected: false,
+  passcode: '1234',
+  isBiometricEnabled: true,
+  overallMonthlyBudget: 5000.00,
+  expectedMonthlyIncome: 5000.00,
+};
+
+export const INITIAL_TRANSACTIONS: Transaction[] = [];
